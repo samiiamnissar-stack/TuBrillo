@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.products">Joyas | TuBrillo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/i18n.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">Tu<span>Brillo</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+                <li class="has-dropdown">
+                    <a href="productos.html" class="active"><span data-i18n="nav.jewelry">Joyas</span> <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#collares" data-i18n="nav.necklaces">Collares</a></li>
+                        <li><a href="#pulseras" data-i18n="nav.bracelets">Pulseras</a></li>
+                        <li><a href="#anillos" data-i18n="nav.rings">Anillos</a></li>
+                        <li><a href="#pendientes" data-i18n="nav.earrings">Pendientes</a></li>
+                    </ul>
+                </li>
+                <li><a href="personalizar.html" data-i18n="nav.customize">Personalizar</a></li>
+                <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+                <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Selector de idioma -->
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="nav.language">
+                    <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                    <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文">中文</button>
+                </div>
+                <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito" data-i18n-aria="nav.cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" aria-label="Abrir menú" data-i18n-aria="nav.menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:110px;">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="prod.title">Nuestra colección</h2>
+                <p data-i18n="prod.subtitle">Todas las piezas se pueden personalizar con nombre, texto en árabe, diamantes y más</p>
+            </div>
+
+            <!-- Collares -->
+            <h3 id="collares" style="margin:40px 0 24px; font-size:1.6rem; color:var(--primary);" data-i18n="nav.necklaces">Collares</h3>
+            <div class="cards-grid">
+                <div class="product-card">
+                    <img src="https://i.etsystatic.com/34379934/r/il/628644/4796937795/il_570xN.4796937795_qnr6.jpg" alt="Collar con nombre" data-i18n-alt="p1.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="p1.title">Collar con Nombre</h3>
+                        <p data-i18n="pr.c1.text">Hasta 12 letras · Diamante opcional · Texto en árabe disponible</p>
+                        <div class="price" data-i18n="price.from" data-n="45">Desde 45€</div>
+                        <a href="personalizar.html?tipo=collar" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://cdn.myka.com/digital-asset/product/sweetheart-necklace-with-engraved-beads-in-gold-plating-55.jpg" alt="Collar corazón" data-i18n-alt="pr.c2.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.c2.title">Collar Corazón</h3>
+                        <p data-i18n="pr.c2.text">Grabado incluido · Oro, plata o rosa</p>
+                        <div class="price" data-i18n="price.from" data-n="35">Desde 35€</div>
+                        <a href="personalizar.html?tipo=collar" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://clue-jewelry.com/cdn/shop/files/IMG-2840.jpg?v=1740243824" alt="Collar cadena fina" data-i18n-alt="pr.c3.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.c3.title">Collar Cadena Fina con accesorio</h3>
+                        <p data-i18n="pr.c3.text">Accesorio a elegir · Perfecto para capas</p>
+                        <div class="price" data-i18n="price.from" data-n="16">Desde 16€</div>
+                        <a href="personalizar.html?tipo=collar" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pulseras -->
+            <h3 id="pulseras" style="margin:50px 0 24px; font-size:1.6rem; color:var(--primary);" data-i18n="nav.bracelets">Pulseras</h3>
+            <div class="cards-grid">
+                <div class="product-card">
+                    <img src="https://cdn.onecklace.com/products/1403/product_1403_model_3_730.jpeg" alt="Pulsera grabada" data-i18n-alt="pr.b1.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="p2.title">Pulsera Grabada</h3>
+                        <p data-i18n="pr.b1.text">Texto en español o árabe · Varios grosores</p>
+                        <div class="price" data-i18n="price.from" data-n="39">Desde 39€</div>
+                        <a href="personalizar.html?tipo=pulsera" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://cdn.myka.com/digital-asset/products/gold-plated-grandma-bracelet-with-engraved-charms-6.jpg" alt="Pulsera con dije" data-i18n-alt="pr.b2.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.b2.title">Pulsera con Dije</h3>
+                        <p data-i18n="pr.b2.text">Añade diamante o piedra · Nombre personalizado</p>
+                        <div class="price" data-i18n="price.from" data-n="29">Desde 29€</div>
+                        <a href="personalizar.html?tipo=pulsera" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://www.aristocrazy.com/cdn/shop/files/J05809-02-1.jpg?v=1786036980" alt="Pulsera rígida" data-i18n-alt="pr.b3.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.b3.title">Brazalete</h3>
+                        <p data-i18n="pr.b3.text">Acabado brillante · Grabado interior disponible</p>
+                        <div class="price" data-i18n="price.from" data-n="52">Desde 52€</div>
+                        <a href="personalizar.html?tipo=pulsera" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anillos -->
+            <h3 id="anillos" style="margin:50px 0 24px; font-size:1.6rem; color:var(--primary);" data-i18n="nav.rings">Anillos</h3>
+            <div class="cards-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=280&fit=crop" alt="Anillo con diamante" data-i18n-alt="p3.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="p3.title">Anillo con Diamante</h3>
+                        <p data-i18n="pr.r1.text">Elige talla, grosor y tipo de piedra</p>
+                        <div class="price" data-i18n="price.from" data-n="79">Desde 79€</div>
+                        <a href="personalizar.html?tipo=anillo" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1603561596112-0a132b757824?w=400&h=280&fit=crop" alt="Anillo con nombre" data-i18n-alt="pr.r2.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.r2.title">Anillo con Nombre</h3>
+                        <p data-i18n="pr.r2.text">Grabado frontal o interior · Ideal para regalo</p>
+                        <div class="price" data-i18n="price.from" data-n="59">Desde 59€</div>
+                        <a href="personalizar.html?tipo=anillo" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1608042314453-ae338d414c46?w=400&h=280&fit=crop" alt="Anillo minimal" data-i18n-alt="pr.r3.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.r3.title">Anillo Minimal</h3>
+                        <p data-i18n="pr.r3.text">Diseño fino · Perfecto para el día a día</p>
+                        <div class="price" data-i18n="price.from" data-n="48">Desde 48€</div>
+                        <a href="personalizar.html?tipo=anillo" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pendientes -->
+            <h3 id="pendientes" style="margin:50px 0 24px; font-size:1.6rem; color:var(--primary);" data-i18n="nav.earrings">Pendientes</h3>
+            <div class="cards-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=280&fit=crop" alt="Pendientes personalizados" data-i18n-alt="pr.e1.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.e1.title">Pendientes con Inicial</h3>
+                        <p data-i18n="pr.e1.text">Una o dos iniciales · Diamante pequeño opcional</p>
+                        <div class="price" data-i18n="price.from" data-n="36">Desde 36€</div>
+                        <a href="personalizar.html?tipo=pendientes" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&h=280&fit=crop" alt="Pendientes aro" data-i18n-alt="pr.e2.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.e2.title">Pendientes Aro</h3>
+                        <p data-i18n="pr.e2.text">Grosor a elegir · Acabado brillante</p>
+                        <div class="price" data-i18n="price.from" data-n="32">Desde 32€</div>
+                        <a href="personalizar.html?tipo=pendientes" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&h=280&fit=crop" alt="Pendientes largos" data-i18n-alt="pr.e3.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="pr.e3.title">Pendientes Largos</h3>
+                        <p data-i18n="pr.e3.text">Estilo statement · Personalización disponible</p>
+                        <div class="price" data-i18n="price.from" data-n="44">Desde 44€</div>
+                        <a href="personalizar.html?tipo=pendientes" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>TuBrillo</h4>
+                    <p data-i18n="footer.aboutShort">Joyas personalizadas hechas con cariño.</p>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.shop">Tienda</h4>
+                    <ul class="footer-links">
+                        <li><a href="productos.html" data-i18n="footer.allJewelry">Todas las joyas</a></li>
+                        <li><a href="personalizar.html" data-i18n="nav.customize">Personalizar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.help">Ayuda</h4>
+                    <ul class="footer-links">
+                        <li><a href="nosotros.html" data-i18n="footer.aboutUs">Sobre nosotros</a></li>
+                        <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.contact">Contacto</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hola@tubrillo.com</li>
+                        <li><i class="fas fa-phone"></i> +34 600 123 456</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" data-i18n="footer.rights">© 2026 TuBrillo. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 data-i18n="cart.title">Tu carrito</h3>
+            <button id="closeCart" aria-label="Cerrar carrito" data-i18n-aria="cart.close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-i18n="cart.total">Total:</span> <span id="cartTotal">0€</span></div>
+            <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="cart.checkout">Ir a pagar</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/accesibilidad.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

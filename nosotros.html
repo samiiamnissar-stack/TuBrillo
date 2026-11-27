@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.about">Nosotros | TuBrillo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/i18n.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">Tu<span>Brillo</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+                <li class="has-dropdown">
+                    <a href="productos.html"><span data-i18n="nav.jewelry">Joyas</span> <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="productos.html#collares" data-i18n="nav.necklaces">Collares</a></li>
+                        <li><a href="productos.html#pulseras" data-i18n="nav.bracelets">Pulseras</a></li>
+                        <li><a href="productos.html#anillos" data-i18n="nav.rings">Anillos</a></li>
+                        <li><a href="productos.html#pendientes" data-i18n="nav.earrings">Pendientes</a></li>
+                    </ul>
+                </li>
+                <li><a href="personalizar.html" data-i18n="nav.customize">Personalizar</a></li>
+                <li><a href="nosotros.html" class="active" data-i18n="nav.about">Nosotros</a></li>
+                <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Selector de idioma -->
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="nav.language">
+                    <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                    <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文">中文</button>
+                </div>
+                <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito" data-i18n-aria="nav.cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" aria-label="Abrir menú" data-i18n-aria="nav.menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:110px;">
+        <div class="container">
+            <div class="about-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=450&fit=crop" 
+                         alt="Equipo TuBrillo" data-i18n-alt="ab.imgAlt" 
+                         style="border-radius:14px; box-shadow:0 10px 30px rgba(255,107,157,0.12);">
+                </div>
+                <div>
+                    <h2 style="font-size:2.2rem; margin-bottom:20px;" data-i18n="ab.title">Quiénes somos</h2>
+                    <p style="color:var(--text-muted); margin-bottom:16px;" data-i18n-html="ab.p1">
+                        En <strong>TuBrillo</strong> creemos que una joya debe contar una historia. Por eso nos especializamos en piezas personalizadas: nombres, fechas, mensajes e incluso textos en árabe.
+                    </p>
+                    <p style="color:var(--text-muted); margin-bottom:16px;" data-i18n="ab.p2">
+                        Cada joya se fabrica con cuidado, eligiendo materiales de calidad (plata 925, oro 18k y oro rosa) y ofreciendo opciones de diamantes, grosores y acabados.
+                    </p>
+                    <p style="color:var(--text-muted);" data-i18n="ab.p3">
+                        Nuestro objetivo es que recibas algo único, hecho especialmente para ti o para regalar a alguien especial.
+                    </p>
+
+                    <div class="stats" style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px;">
+                        <div class="stat" style="text-align:center;">
+                            <div style="font-size:2.2rem; font-weight:800; color:var(--primary);" data-i18n="ab.stat1n">2.500+</div>
+                            <div style="color:var(--text-muted); font-size:0.9rem;" data-i18n="ab.stat1">Joyas personalizadas</div>
+                        </div>
+                        <div class="stat" style="text-align:center;">
+                            <div style="font-size:2.2rem; font-weight:800; color:var(--primary);">98%</div>
+                            <div style="color:var(--text-muted); font-size:0.9rem;" data-i18n="ab.stat2">Clientes satisfechos</div>
+                        </div>
+                        <div class="stat" style="text-align:center;">
+                            <div style="font-size:2.2rem; font-weight:800; color:var(--primary);">7-12</div>
+                            <div style="color:var(--text-muted); font-size:0.9rem;" data-i18n="ab.stat3">Días de entrega</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Valores -->
+            <div style="margin-top:80px;">
+                <div class="section-header">
+                    <h2 data-i18n="ab.values">Lo que nos mueve</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" style="background:white; border:1px solid var(--border); border-radius:14px; padding:32px 28px;">
+                        <div style="width:56px; height:56px; background:var(--rose); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:20px; color:var(--primary);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 data-i18n="ab.v1t">Hecho con cariño</h3>
+                        <p style="color:var(--text-muted);" data-i18n="ab.v1">Cada pieza se revisa a mano antes de enviarse.</p>
+                    </div>
+                    <div class="card" style="background:white; border:1px solid var(--border); border-radius:14px; padding:32px 28px;">
+                        <div style="width:56px; height:56px; background:var(--rose); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:20px; color:var(--primary);">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 data-i18n="ab.v2t">Materiales de calidad</h3>
+                        <p style="color:var(--text-muted);" data-i18n="ab.v2">Plata 925, oro 18k y diamantes certificados.</p>
+                    </div>
+                    <div class="card" style="background:white; border:1px solid var(--border); border-radius:14px; padding:32px 28px;">
+                        <div style="width:56px; height:56px; background:var(--rose); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:20px; color:var(--primary);">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 data-i18n="ab.v3t">Inclusivo</h3>
+                        <p style="color:var(--text-muted);" data-i18n="ab.v3">Texto en español, árabe y otros idiomas bajo pedido.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" data-i18n="footer.rights">© 2026 TuBrillo. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 data-i18n="cart.title">Tu carrito</h3>
+            <button id="closeCart" aria-label="Cerrar carrito" data-i18n-aria="cart.close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-i18n="cart.total">Total:</span> <span id="cartTotal">0€</span></div>
+            <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="cart.checkout">Ir a pagar</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/accesibilidad.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

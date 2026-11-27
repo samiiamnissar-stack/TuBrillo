@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.title">TuBrillo | Joyas Personalizadas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/i18n.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">Tu<span>Brillo</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-i18n="nav.home">Inicio</a></li>
+
+                <li class="has-dropdown">
+                    <a href="productos.html"><span data-i18n="nav.jewelry">Joyas</span> <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="productos.html#collares" data-i18n="nav.pendants">Colgantes</a></li>
+                        <li><a href="productos.html#pulseras" data-i18n="nav.bracelets">Pulseras</a></li>
+                        <li><a href="productos.html#anillos" data-i18n="nav.rings">Anillos</a></li>
+                        <li><a href="productos.html#pendientes" data-i18n="nav.earrings">Pendientes</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="personalizar.html" data-i18n="nav.customize">Personalizar</a></li>
+                <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+                <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Selector de idioma -->
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="nav.language">
+                    <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                    <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文">中文</button>
+                </div>
+
+                <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito" data-i18n-aria="nav.cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" aria-label="Abrir menú" data-i18n-aria="nav.menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge" data-i18n="hero.badge">✨ Hecho especialmente para ti</span>
+                <h1 data-i18n-html="hero.title">Joyas personalizadas que cuentan <span>tu historia</span></h1>
+                <p data-i18n="hero.text">Graba nombres, mensajes, fechas especiales… incluso en árabe. Elige diamantes, grosor y material. Tu joya única, lista en días.</p>
+                <div class="hero-buttons">
+                    <a href="personalizar.html" class="btn btn-primary" data-i18n="hero.ctaCreate">Crear mi joya</a>
+                    <a href="productos.html" class="btn btn-outline" data-i18n="hero.ctaCollection">Ver colección</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=700&h=500&fit=crop" alt="Joyas personalizadas TuBrillo" data-i18n-alt="hero.imgAlt">
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="section how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="how.title">¿Cómo funciona?</h2>
+                <p data-i18n="how.subtitle">En solo 4 pasos tienes tu joya personalizada</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 data-i18n="how.s1.title">Elige el tipo</h3>
+                    <p data-i18n="how.s1.text">Collar, pulsera, anillo o pendientes</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 data-i18n="how.s2.title">Personaliza</h3>
+                    <p data-i18n="how.s2.text">Nombre, texto en árabe, diamantes, grosor…</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 data-i18n="how.s3.title">Paga seguro</h3>
+                    <p data-i18n="how.s3.text">Tarjeta, PayPal o transferencia</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3 data-i18n="how.s4.title">Recibe</h3>
+                    <p data-i18n="how.s4.text">En 7-12 días laborables</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vídeo -->
+    <section class="section video-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="video.title">Conoce TuBrillo</h2>
+            </div>
+            <div class="video-wrap">
+                <iframe data-youtube="jYeKDrvvMew"
+                        src="https://www.youtube-nocookie.com/embed/jYeKDrvvMew?rel=0&hl=es&cc_lang_pref=es"
+                        title="Vídeo: Conoce TuBrillo" data-i18n-title="video.iframe"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destacados -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="popular.title">Más populares</h2>
+                <p data-i18n="popular.subtitle">Las joyas que más se personalizan este mes</p>
+            </div>
+            <div class="cards-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=280&fit=crop" alt="Collar con nombre" data-i18n-alt="p1.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="p1.title">Collar con Nombre</h3>
+                        <p data-i18n="p1.text">Oro, plata o rosa. Hasta 12 letras + diamante opcional</p>
+                        <div class="price" data-i18n="price.from" data-n="49">Desde 49€</div>
+                        <a href="personalizar.html?tipo=collar" class="btn btn-primary" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=280&fit=crop" alt="Pulsera personalizada" data-i18n-alt="p2.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="p2.title">Pulsera Grabada</h3>
+                        <p data-i18n="p2.text">Incluye opción de texto en árabe</p>
+                        <div class="price" data-i18n="price.from" data-n="39">Desde 39€</div>
+                        <a href="personalizar.html?tipo=pulsera" class="btn btn-primary" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=280&fit=crop" alt="Anillo con diamante" data-i18n-alt="p3.alt">
+                    <div class="product-info">
+                        <h3 data-i18n="p3.title">Anillo con Diamante</h3>
+                        <p data-i18n="p3.text">Elige grosor, talla y piedra</p>
+                        <div class="price" data-i18n="price.from" data-n="79">Desde 79€</div>
+                        <a href="personalizar.html?tipo=anillo" class="btn btn-primary" data-i18n="btn.customize">Personalizar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Personalización -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2 data-i18n="cta.title">¿Quieres algo único?</h2>
+                <p data-i18n="cta.text">Diseña tu joya ahora. Texto en español o árabe, diamantes, grosor y acabado a tu gusto.</p>
+                <a href="personalizar.html" class="btn btn-primary btn-lg" data-i18n="cta.button">Empezar a personalizar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>TuBrillo</h4>
+                    <p data-i18n="footer.about">Joyas personalizadas hechas con cariño. Nombres, mensajes y detalles que duran para siempre.</p>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.shop">Tienda</h4>
+                    <ul class="footer-links">
+                        <li><a href="productos.html" data-i18n="footer.allJewelry">Todas las joyas</a></li>
+                        <li><a href="personalizar.html" data-i18n="footer.customize">Personalizar</a></li>
+                        <li><a href="productos.html#collares" data-i18n="footer.necklaces">Collares</a></li>
+                        <li><a href="productos.html#pulseras" data-i18n="footer.bracelets">Pulseras</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.help">Ayuda</h4>
+                    <ul class="footer-links">
+                        <li><a href="nosotros.html" data-i18n="footer.aboutUs">Sobre nosotros</a></li>
+                        <li><a href="contacto.html" data-i18n="footer.contactLink">Contacto</a></li>
+                        <li><a href="#" data-i18n="footer.shipping">Envíos y devoluciones</a></li>
+                        <li><a href="#" data-i18n="footer.sizeGuide">Guía de tallas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.contact">Contacto</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hola@tubrillo.com</li>
+                        <li><i class="fas fa-phone"></i> +34 600 123 456</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.country">España</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" data-i18n="footer.rights">
+                © 2026 TuBrillo. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 data-i18n="cart.title">Tu carrito</h3>
+            <button id="closeCart" aria-label="Cerrar carrito" data-i18n-aria="cart.close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-i18n="cart.total">Total:</span> <span id="cartTotal">0€</span></div>
+            <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center;" data-i18n="cart.checkout">Ir a pagar</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- i18n.js va ANTES que main.js para que main.js pueda usar i18n.t() -->
+    <script src="js/i18n.js"></script>
+    <script src="js/accesibilidad.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

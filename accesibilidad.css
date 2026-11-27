@@ -1,0 +1,361 @@
+/* =========================================================
+   TuBrillo · Accesibilidad
+   1) Mejoras SIEMPRE activas: no cambian el aspecto de la web,
+      solo ayudan a quien usa teclado o lector de pantalla.
+   2) Modos OPCIONALES: solo se activan desde el botón de
+      accesibilidad (clases acc-* en <html>).
+   ========================================================= */
+
+/* ===================== 1) SIEMPRE ACTIVO ===================== */
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0);
+    white-space: nowrap; border: 0;
+}
+
+/* Enlace "Saltar al contenido": invisible hasta que se llega con el tabulador */
+.acc-skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 3000;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+.acc-skip:focus { top: 16px; }
+
+/* Marco visible al navegar con teclado (no aparece al hacer clic con el ratón) */
+:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #fff;
+}
+
+/* El submenú "Joyas" también se abre con el teclado */
+.has-dropdown:focus-within .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* El carrito cerrado no recibe el foco del tabulador */
+.cart-sidebar {
+    visibility: hidden;
+    transition: right 0.35s ease, visibility 0s linear 0.35s;
+}
+.cart-sidebar.open {
+    visibility: visible;
+    transition: right 0.35s ease, visibility 0s;
+}
+
+/* Menú móvil cerrado: tampoco recibe el foco */
+@media (max-width: 900px) {
+    .nav-links { visibility: hidden; }
+    .nav-links.active { visibility: visible; }
+}
+
+/* Personas que ya tienen "reducir movimiento" activado en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Mientras se aplican los ajustes guardados al cargar: sin transiciones (evita el parpadeo) */
+html.acc-cargando *,
+html.acc-cargando *::before,
+html.acc-cargando *::after { transition: none !important; }
+
+/* ===================== BOTÓN Y PANEL ===================== */
+/* Colores fijos (no dependen de los modos) para que siempre se lea bien */
+.acc-toggle {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1500;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: #3d2c3a;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.acc-toggle:hover { background: #1a1a1a; }
+
+.acc-panel {
+    position: fixed;
+    left: 20px;
+    bottom: 86px;
+    z-index: 1501;
+    width: min(340px, calc(100vw - 40px));
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    background: #fff;
+    color: #1a1a1a;
+    border: 2px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.4;
+}
+.acc-panel[hidden] { display: none; }
+
+.acc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+.acc-head h2 { font-size: 1.2rem; margin: 0; }
+.acc-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #1a1a1a;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.acc-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.acc-sizes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.acc-sizes button {
+    flex: 1;
+    padding: 8px 0;
+    border: 2px solid #1a1a1a;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 700;
+    cursor: pointer;
+}
+.acc-sizes button:nth-child(1) { font-size: 0.9rem; }
+.acc-sizes button:nth-child(2) { font-size: 1.05rem; }
+.acc-sizes button:nth-child(3) { font-size: 1.2rem; }
+.acc-sizes button[aria-pressed="true"] {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+/* Interruptores: el círculo cambia de lado (no solo de color) */
+.acc-switch {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 4px;
+    background: none;
+    border: none;
+    border-top: 1px solid #ddd;
+    color: #1a1a1a;
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+.acc-switch-track {
+    flex-shrink: 0;
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border: 2px solid #1a1a1a;
+    border-radius: 999px;
+    background: #fff;
+}
+.acc-switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    transition: left 0.2s;
+}
+.acc-switch[aria-checked="true"] .acc-switch-track { background: #1a1a1a; }
+.acc-switch[aria-checked="true"] .acc-switch-knob { left: 22px; background: #fff; }
+
+.acc-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #ddd;
+}
+.acc-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #1a1a1a;
+    background: #fff;
+    color: #1a1a1a;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.acc-actions .acc-read { background: #1a1a1a; color: #fff; }
+.acc-help {
+    font-size: 0.8rem;
+    color: #444;
+    margin: 0;
+}
+
+/* ===================== 2) MODOS OPCIONALES ===================== */
+
+/* --- Tamaño del texto --- */
+html.acc-size-1 { font-size: 115%; }
+html.acc-size-2 { font-size: 130%; }
+html.acc-size-1 .nav-links,
+html.acc-size-2 .nav-links { gap: 18px; }
+
+/* --- Daltonismo: paleta azul/naranja (Okabe-Ito), distinguible con cualquier tipo de daltonismo --- */
+html.acc-daltonic {
+    --bg: #d6e6f2;
+    --primary: #0072b2;
+    --primary-dark: #005585;
+    --primary-light: #56b4e9;
+    --accent: #e69f00;
+    --rose: #e3f0f9;
+    --text: #1f2a33;
+    --text-muted: #4a5a66;
+    --border: #b7d2e6;
+    --shadow: 0 10px 30px rgba(0, 114, 178, 0.15);
+}
+html.acc-daltonic .header { background: rgba(246, 250, 253, 0.97); }
+html.acc-daltonic .hero { background: linear-gradient(135deg, #f6fafd 0%, #e3f0f9 50%, #f6fafd 100%); }
+html.acc-daltonic .cta-box { background: linear-gradient(135deg, #0072b2, #005585); }
+html.acc-daltonic .cta-box .btn-primary { color: #005585; }
+html.acc-daltonic .footer { background: #1f2a33; }
+html.acc-daltonic .footer h4 { color: #56b4e9; }
+
+/* --- Alto contraste: negro sobre blanco y color de marca oscuro --- */
+html.acc-contrast {
+    --bg: #ffffff;
+    --bg-card: #ffffff;
+    --primary: #9c0042;
+    --primary-dark: #6e002e;
+    --primary-light: #9c0042;
+    --accent: #9c0042;
+    --rose: #ffffff;
+    --text: #000000;
+    --text-muted: #222222;
+    --border: #000000;
+    --shadow: none;
+}
+html.acc-contrast .header,
+html.acc-contrast .hero,
+html.acc-contrast .dropdown { background: #fff; }
+html.acc-contrast .badge,
+html.acc-contrast .cart-btn,
+html.acc-contrast .lang-switch { border: 2px solid #000; }
+html.acc-contrast .btn-outline { border-color: #000; }
+html.acc-contrast .cta-box { background: #000; }
+html.acc-contrast .cta-box .btn-primary { background: #fff; color: #000; }
+html.acc-contrast .dropdown li a:hover { background: #000; color: #fff; }
+html.acc-contrast .footer { background: #000; color: #fff; }
+html.acc-contrast .footer h4,
+html.acc-contrast .footer a,
+html.acc-contrast .footer p,
+html.acc-contrast .footer-bottom { color: #fff; }
+html.acc-contrast [style*="color:#999"],
+html.acc-contrast [style*="color: #999"] { color: #222 !important; }
+html.acc-contrast [style*="background:#fff5f8"] { background: #fff !important; border: 2px solid #000; }
+html.acc-contrast hr { border-color: #000 !important; }
+html.acc-contrast .form-group input,
+html.acc-contrast .form-group select,
+html.acc-contrast .form-group textarea { background: #fff; border: 2px solid #000; }
+
+/* En daltonismo y alto contraste, lo "activo" no se indica solo con color */
+html.acc-daltonic .nav-links a.active,
+html.acc-contrast .nav-links a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+html.acc-daltonic .lang-switch button.active,
+html.acc-contrast .lang-switch button.active {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+html.acc-daltonic .payment-option:has(input:checked),
+html.acc-contrast .payment-option:has(input:checked) {
+    border-width: 3px;
+    border-color: var(--text);
+    font-weight: 700;
+}
+
+/* --- Letra fácil de leer (útil con dislexia o baja visión) --- */
+html.acc-readable body,
+html.acc-readable :is(p, h1, h2, h3, h4, a, span, li, label, button, input, select, textarea, small, strong, div):not(.fas):not(.fab) {
+    font-family: Verdana, Tahoma, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+    letter-spacing: 0.03em;
+    word-spacing: 0.12em;
+}
+html.acc-readable body { line-height: 1.8; }
+html.acc-readable .hero-text h1 { line-height: 1.3; }
+
+/* --- Resaltar enlaces y botones --- */
+html.acc-links a:not(.btn):not(.logo) {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 4px;
+}
+html.acc-links .btn,
+html.acc-links .cart-btn,
+html.acc-links .menu-toggle,
+html.acc-links .lang-switch,
+html.acc-links .payment-option {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+}
+html.acc-links .lang-switch button.active {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --- Detener animaciones y movimientos --- */
+html.acc-nomotion *,
+html.acc-nomotion *::before,
+html.acc-nomotion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+html.acc-nomotion .btn:hover,
+html.acc-nomotion .product-card:hover { transform: none !important; }
+
+/* Móvil: botón un poco más pequeño */
+@media (max-width: 600px) {
+    .acc-toggle { left: 14px; bottom: 14px; width: 48px; height: 48px; font-size: 1.4rem; }
+    .acc-panel { left: 14px; bottom: 72px; width: calc(100vw - 28px); }
+}

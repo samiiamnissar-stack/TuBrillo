@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.checkout">Checkout | TuBrillo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/i18n.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">Tu<span>Brillo</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+                <li><a href="personalizar.html" data-i18n="nav.customize">Personalizar</a></li>
+            </ul>
+            <!-- Selector de idioma -->
+            <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="nav.language">
+                <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+                <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文">中文</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:110px;">
+        <div class="container" style="max-width:800px;">
+            <div class="section-header">
+                <h2 data-i18n="co.title">Finalizar compra</h2>
+                <p data-i18n="co.subtitle">Datos del cliente (se guardarán en la base de datos)</p>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coNombre" data-i18n="co.fullName">Nombre completo *</label>
+                        <input id="coNombre" type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coEmail" data-i18n="form.email">Email *</label>
+                        <input id="coEmail" type="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coTelefono" data-i18n="co.phone">Teléfono</label>
+                        <input id="coTelefono" type="tel" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="coPais" data-i18n="co.country">País</label>
+                        <select id="coPais" name="pais">
+                            <option value="España" data-i18n="footer.country">España</option>
+                            <option value="México" data-i18n="co.mexico">México</option>
+                            <option value="Argentina" data-i18n="co.argentina">Argentina</option>
+                            <option value="Colombia" data-i18n="co.colombia">Colombia</option>
+                            <option value="Otro" data-i18n="opt.other">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="coDireccion" data-i18n="co.address">Dirección de envío *</label>
+                    <input id="coDireccion" type="text" name="direccion" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coCiudad" data-i18n="co.city">Ciudad *</label>
+                        <input id="coCiudad" type="text" name="ciudad" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coCp" data-i18n="co.zip">Código postal *</label>
+                        <input id="coCp" type="text" name="cp" required>
+                    </div>
+                </div>
+
+                <hr style="margin:30px 0; border-color:#f3d1e0;">
+
+                <h3 style="margin-bottom:16px;" data-i18n="co.payment">Método de pago</h3>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="pago" value="tarjeta" checked>
+                        <i class="fas fa-credit-card"></i> <span data-i18n="co.card">Tarjeta</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="pago" value="paypal">
+                        <i class="fab fa-paypal"></i> PayPal
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="pago" value="transferencia">
+                        <i class="fas fa-university"></i> <span data-i18n="co.transfer">Transferencia</span>
+                    </label>
+                </div>
+
+                <div id="tarjetaFields" style="margin-top:20px;">
+                    <div class="form-group">
+                        <label for="coTarjeta" data-i18n="co.cardNumber">Número de tarjeta</label>
+                        <input id="coTarjeta" type="text" placeholder="ACCT-000003" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="coCaducidad" data-i18n="co.expiry">Caducidad</label>
+                            <input id="coCaducidad" type="text" placeholder="MM/AA" data-i18n-placeholder="co.expiryPh">
+                        </div>
+                        <div class="form-group">
+                            <label for="coCvv">CVV</label>
+                            <input id="coCvv" type="text" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-summary" style="margin:30px 0; padding:20px; background:#fff5f8; border-radius:12px;">
+                    <h4 data-i18n="co.summary">Resumen del pedido</h4>
+                    <div id="orderItems"></div>
+                    <div class="price-big" style="margin-top:12px;"><span data-i18n="co.total">Total a pagar:</span> <span id="orderTotal">0€</span></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:18px; font-size:1.1rem;">
+                    <i class="fas fa-lock"></i> <span data-i18n="co.pay">Pagar ahora de forma segura</span>
+                </button>
+                <p style="text-align:center; margin-top:12px; font-size:0.85rem; color:#999;" data-i18n="co.note">
+                    Tus datos se guardan en nuestra base de datos para el historial de pedidos
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/accesibilidad.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

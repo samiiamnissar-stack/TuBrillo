@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="meta.customize">Personalizar Joya | TuBrillo</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/i18n.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="container nav">
+
+            <a href="index.html" class="logo">
+                Tu<span>Brillo</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html" data-i18n="nav.home">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="has-dropdown">
+
+                    <a href="productos.html">
+                        <span data-i18n="nav.jewelry">Joyas</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+
+                    <ul class="dropdown">
+
+                        <li>
+                            <a href="productos.html#collares" data-i18n="nav.necklaces">
+                                Collares
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="productos.html#pulseras" data-i18n="nav.bracelets">
+                                Pulseras
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="productos.html#anillos" data-i18n="nav.rings">
+                                Anillos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="productos.html#pendientes" data-i18n="nav.earrings">
+                                Pendientes
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="personalizar.html" class="active" data-i18n="nav.customize">
+                        Personalizar
+                    </a>
+                </li>
+
+                <li>
+                    <a href="nosotros.html" data-i18n="nav.about">
+                        Nosotros
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contacto.html" data-i18n="nav.contact">
+                        Contacto
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- ACCIONES DEL MENÚ -->
+
+            <div class="nav-actions">
+
+                <!-- Selector de idioma -->
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="nav.language">
+                    <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                    <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文">中文</button>
+                </div>
+                <button
+                    class="cart-btn"
+                    id="cartBtn" aria-label="Abrir carrito" data-i18n-aria="nav.cart"
+                    type="button">
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                    <span
+                        class="cart-count"
+                        id="cartCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="menu-toggle" aria-label="Abrir menú" data-i18n-aria="nav.menu"
+                    type="button">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CONFIGURADOR ================= -->
+
+    <section
+        class="section"
+        style="padding-top:110px;">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <h2 data-i18n="cus.title">
+                    Diseña tu joya
+                </h2>
+
+                <p data-i18n="cus.subtitle">
+                    Elige cada detalle. Incluye texto en árabe si lo deseas.
+                </p>
+
+            </div>
+
+
+            <div class="configurator">
+
+
+                <!-- ================= OPCIONES ================= -->
+
+                <div class="config-panel">
+
+
+                    <!-- TIPO DE JOYA -->
+
+                    <div class="form-group">
+
+                        <label for="tipoJoya" data-i18n="cus.type">
+                            Tipo de joya
+                        </label>
+
+                        <select id="tipoJoya">
+
+                            <option value="collar" data-i18n="opt.collar">
+                                Collar
+                            </option>
+
+                            <option value="pulsera" data-i18n="opt.pulsera">
+                                Pulsera
+                            </option>
+
+                            <option value="anillo" data-i18n="opt.anillo">
+                                Anillo
+                            </option>
+
+                            <option value="pendientes" data-i18n="opt.pendientes">
+                                Pendientes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MATERIAL -->
+
+                    <div class="form-group">
+
+                        <label for="material" data-i18n="cus.material">
+                            Material
+                        </label>
+
+                        <select id="material">
+
+                            <option value="plata" data-i18n="opt.plata">
+                                Plata 925
+                            </option>
+
+                            <option value="oro" data-i18n="opt.oro">
+                                Oro 18k
+                            </option>
+
+                            <option value="rosa" data-i18n="opt.rosa">
+                                Oro Rosa 18k
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- GROSOR -->
+
+                    <div class="form-group">
+
+                        <label for="grosor" data-i18n="cus.thickness">
+                            Grosor / Tamaño
+                        </label>
+
+                        <select id="grosor">
+
+                            <option value="fino" data-i18n="opt.fino">
+                                Fino (elegante)
+                            </option>
+
+                            <option
+                                value="medio"
+                                selected data-i18n="opt.medio">
+                                Medio
+                            </option>
+
+                            <option value="grueso" data-i18n="opt.grueso">
+                                Grueso (statement)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PIEDRA -->
+
+                    <div class="form-group">
+
+                        <label for="piedra" data-i18n="cus.stone">
+                            Diamante / Piedra
+                        </label>
+
+                        <select id="piedra">
+
+                            <option value="ninguna" data-i18n="opt.ninguna">
+                                Sin piedra
+                            </option>
+
+                            <option value="circonita" data-i18n="opt.circonita">
+                                Circonita
+                            </option>
+
+                            <option value="diamante" data-i18n="opt.diamante">
+                                Diamante natural
+                            </option>
+
+                            <option value="zafiro" data-i18n="opt.zafiro">
+                                Zafiro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TEXTO -->
+
+                    <div class="form-group">
+
+                        <label for="textoGrabado" data-i18n="cus.text">
+                            Texto a grabar
+                        </label>
+
+                        <input
+                            type="text"
+                            id="textoGrabado"
+                            placeholder="Ej: María, Te quiero, 12.06.24..." data-i18n-placeholder="cus.textPh"
+                        >
+
+                    </div>
+
+
+                    <!-- ÁRABE -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="usarArabe"
+                            >
+
+                            <span data-i18n="cus.arabicCheck">Quiero el texto en árabe</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div
+                        class="form-group"
+                        id="arabeGroup"
+                        style="display:none;">
+
+                        <label for="textoArabe" data-i18n="cus.arabicLabel">
+                            Texto en árabe
+                            (o déjanos traducirlo)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="textoArabe"
+                            placeholder="اكتب هنا أو déjanos traducirlo" data-i18n-placeholder="cus.arabicPh"
+                            dir="rtl"
+                        >
+
+                        <small data-i18n="cus.arabicHelp">
+                            Si no sabes árabe, escribe en español
+                            y nosotros lo traducimos.
+                        </small>
+
+                    </div>
+
+
+                    <!-- POSICIÓN -->
+
+                    <div class="form-group">
+
+                        <label for="posicion" data-i18n="cus.position">
+                            Posición del grabado
+                        </label>
+
+                        <select id="posicion">
+
+                            <option value="frontal" data-i18n="opt.frontal">
+                                Frontal
+                            </option>
+
+                            <option value="interior" data-i18n="opt.interior">
+                                Interior (más discreto)
+                            </option>
+
+                            <option value="ambos" data-i18n="opt.ambos">
+                                Ambos lados
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BOTÓN AÑADIR -->
+
+                    <button
+                        class="btn btn-primary"
+                        id="addToCartBtn"
+                        type="button"
+                        style="width:100%; margin-top:20px;">
+
+                        <i class="fas fa-shopping-bag"></i>
+
+                        <span data-i18n="cus.add">Añadir al carrito</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- ================= RESUMEN ================= -->
+
+                <div class="config-summary">
+
+                    <h3 data-i18n="cus.yourJewel">
+                        Tu joya
+                    </h3>
+
+
+                    <div class="summary-box">
+
+                        <p>
+                            <strong data-i18n="sum.type">Tipo:</strong>
+
+                            <span id="sumTipo">
+                                Collar
+                            </span>
+                        </p>
+
+
+                        <p>
+                            <strong data-i18n="sum.material">Material:</strong>
+
+                            <span id="sumMaterial">
+                                Plata 925
+                            </span>
+                        </p>
+
+
+                        <p>
+                            <strong data-i18n="sum.thickness">Grosor:</strong>
+
+                            <span id="sumGrosor">
+                                Medio
+                            </span>
+                        </p>
+
+
+                        <p>
+                            <strong data-i18n="sum.stone">Piedra:</strong>
+
+                            <span id="sumPiedra">
+                                Sin piedra
+                            </span>
+                        </p>
+
+
+                        <p>
+                            <strong data-i18n="sum.engraving">Grabado:</strong>
+
+                            <span id="sumTexto">
+                                —
+                            </span>
+                        </p>
+
+
+                        <p
+                            id="sumArabeLine"
+                            style="display:none;">
+
+                            <strong data-i18n="sum.arabic">
+                                Árabe:
+                            </strong>
+
+                            <span
+                                id="sumArabe"
+                                dir="rtl">
+                                —
+                            </span>
+
+                        </p>
+
+
+                        <hr>
+
+
+                        <div class="price-big">
+
+                            <span data-i18n="sum.price">Precio estimado:</span>
+
+                            <span id="precioEstimado" aria-live="polite">
+                                49€
+                            </span>
+
+                        </div>
+
+
+                        <small data-i18n="sum.note">
+                            * El precio final se confirma
+                            al añadir al carrito.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-bottom" data-i18n="footer.rights">
+
+                © 2026 TuBrillo.
+                Todos los derechos reservados.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= CARRITO ================= -->
+
+    <div
+        class="cart-sidebar"
+        id="cartSidebar">
+
+
+        <!-- CABECERA -->
+
+        <div class="cart-header">
+
+            <h3 data-i18n="cart.title">
+                Tu carrito
+            </h3>
+
+            <button
+                id="closeCart" aria-label="Cerrar carrito" data-i18n-aria="cart.close"
+                type="button">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCTOS DEL CARRITO -->
+
+        <div
+            class="cart-items"
+            id="cartItems">
+
+        </div>
+
+
+        <!-- PIE DEL CARRITO -->
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <span data-i18n="cart.total">Total:</span>
+
+                <span id="cartTotal">
+                    0€
+                </span>
+
+            </div>
+
+
+            <a
+                href="checkout.html"
+                class="btn btn-primary"
+                style="width:100%; justify-content:center;" data-i18n="cart.checkout">
+
+                Ir a pagar
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FONDO DEL CARRITO -->
+
+    <div
+        class="cart-overlay"
+        id="cartOverlay">
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/i18n.js"></script>
+    <script src="js/accesibilidad.js"></script>
+    <script src="js/main.js"></script>
+
+
+    <!-- ================= SELECCIONAR TIPO DESDE PRODUCTOS ================= -->
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const parametros = new URLSearchParams(
+                window.location.search
+            );
+
+            const tipo = parametros.get('tipo');
+
+            const tipoJoya =
+                document.getElementById('tipoJoya');
+
+
+            if (tipo && tipoJoya) {
+
+                const opcionesPermitidas = [
+                    'collar',
+                    'pulsera',
+                    'anillo',
+                    'pendientes'
+                ];
+
+
+                if (opcionesPermitidas.includes(tipo)) {
+
+                    tipoJoya.value = tipo;
+
+                    // Actualizar el resumen
+                    // después de seleccionar el tipo.
+
+                    if (typeof actualizarResumen === 'function') {
+                        actualizarResumen();
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

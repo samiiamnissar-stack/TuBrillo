@@ -1,0 +1,51 @@
+/* ===== SELECTOR DE IDIOMA (ES · EN · 中文) ===== */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: var(--rose);
+    border-radius: 999px;
+}
+
+.lang-switch button {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lang-switch button:hover {
+    color: var(--primary);
+}
+
+.lang-switch button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Móvil: más compacto para que quepa junto al carrito y el menú */
+@media (max-width: 600px) {
+    .nav-actions { gap: 10px; }
+    .logo { font-size: 1.45rem; }
+    .lang-switch button {
+        padding: 5px 7px;
+        font-size: 0.72rem;
+    }
+}
+
+/* ===== AJUSTES PARA CHINO ===== */
+/* Fuentes chinas de cada sistema (Mac, Windows, Android) después de la tuya */
+html:lang(zh-CN) body {
+    font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    line-height: 1.75;
+}
+html:lang(zh-CN) .hero-text h1 {
+    line-height: 1.3;
+}
